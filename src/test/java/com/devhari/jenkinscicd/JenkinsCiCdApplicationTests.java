@@ -16,7 +16,7 @@ class JenkinsCiCdApplicationTests {
 
     @Test
     public void testGreetingsEndpoint() throws Exception {
-    String name = "Surjeet";
+    String name = "Surjeet Singh";
     mockMvc.perform(MockMvcRequestBuilders.get("/greetings/{name}",  name))
             .andExpect(MockMvcResultMatchers.status().isOk())
             .andExpect(MockMvcResultMatchers.content().string("Hello " + name+"Congratulations!"));
