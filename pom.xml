@@ -13,6 +13,7 @@
     <version>0.0.1-SNAPSHOT</version>
     <name>jenkins-ci-cd</name>
     <description>jenkins-ci-cd</description>
+    <packaging>war</packaging>
     <url/>
     <licenses>
         <license/>
@@ -49,6 +50,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
         </plugins>
+        <finalName>jenkinsCiCd</finalName>
     </build>
 
 </project>
