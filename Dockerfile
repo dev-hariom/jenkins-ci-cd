@@ -1,4 +1,4 @@
-FROM openjdk:24
+FROM openjdk:25
 WORKDIR /appContainer
 COPY ./target/jenkinsCiCd.jar /appContainer
 EXPOSE 8282
