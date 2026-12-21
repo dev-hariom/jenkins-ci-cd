@@ -19,7 +19,7 @@ class JenkinsCiCdApplicationTests {
     String name = "Surjeet Singh";
     mockMvc.perform(MockMvcRequestBuilders.get("/greetings/{name}",  name))
             .andExpect(MockMvcResultMatchers.status().isOk())
-            .andExpect(MockMvcResultMatchers.content().string("Hello " + name.split(" ")[0]+"Congratulations!"));
+            .andExpect(MockMvcResultMatchers.content().string("Hello " + name.split(" ")[0]+" Congratulations!"));
     }
 
 }
