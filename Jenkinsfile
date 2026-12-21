@@ -32,25 +32,30 @@ pipeline{
         stage('Build Docker Image') {
               steps {
                     script {
-                        bat 'docker build -t devhari/spring-jenkins-docker:1.0 .'
+                        bat '''
+                              docker context ls
+                              set DOCKER_HOST=npipe:////./pipe/docker_engine
+                              docker build -t devhari/spring-jenkins-docker:1.0 .
+                             '''
                     }
               }
         }
-
-        /*stage('Deploy on the docker hub') {
-
-        }*/
     }
 
     post {
         always {
-            emailext attachLog: true, body: '''<html>
-  <body>
-     <p>Build Status: ${BUILD_STATUS} </p>
-     <p>Build Status: ${BUILD_NUMBER} </p>
-     <p>Check the <a href="${BUILD_URL}"> console output </a>. </p>
-  </body>
-</html>''', mimeType: 'text/html', replyTo: 'dev.surjeetsingh820@gmail.com', subject: 'Pipleline Status : ${BUILD_STATUS}', to: 'dev.surjeetsingh820@gmail.com'
+            emailext attachLog: true,
+                        body: '''<html>
+                                  <body>
+                                     <p>Build Status: ${BUILD_STATUS} </p>
+                                     <p>Build Status: ${BUILD_NUMBER} </p>
+                                     <p>Check the <a href="${BUILD_URL}"> console output </a>. </p>
+                                  </body>
+                                </html>''',
+                         mimeType: 'text/html',
+                         replyTo: 'dev.surjeetsingh820@gmail.com',
+                         subject: 'Pipleline Status : ${BUILD_STATUS}',
+                         to: 'dev.surjeetsingh820@gmail.com'
         }
     }
 }
