@@ -2,18 +2,18 @@ pipeline{
     agent any
 
     tools {
-        maven "maven"
+        maven 'maven'
     }
 
     stages{
 
-        stage("SCM Checkout"){
+        stage('SCM Checkout'){
             steps{
                 checkout scmGit(branches: [[name: '*/master']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/dev-hariom/jenkins-ci-cd.git']])
             }
         }
 
-        stage("Build Process"){
+        stage('Build Process'){
             steps{
                 script{
                    bat 'mvn clean install'
@@ -21,13 +21,25 @@ pipeline{
             }
         }
 
-        stage("Deploy on the container"){
+        /*stage("Deploy on the container"){
             steps{
                 script{
-                    deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat-pwd', path: '', url: 'http://localhost:9090/')], contextPath: 'jenkinsCiCd', war: '**/*.war'
+                    deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat-pwd', path: '', url: 'http://localhost:9090/')], contextPath: 'jenkinsCiCd', war: '***/*//*.war'
                 }
             }
+        }*/
+
+        stage('Build Docker Image') {
+              steps {
+                    script {
+                        bat 'docker build -t devhari/spring-jenkins-docker:1.0 .'
+                    }
+              }
         }
+
+        /*stage('Deploy on the docker hub') {
+
+        }*/
     }
 
     post {
@@ -38,7 +50,7 @@ pipeline{
      <p>Build Status: ${BUILD_NUMBER} </p>
      <p>Check the <a href="${BUILD_URL}"> console output </a>. </p>
   </body>
-</html>''', mimeType: 'text/html', replyTo: 'dev.surjeetsingh820@gmail.com', subject: 'Pipleline Status : ${BUILD_NUMBER}', to: 'dev.surjeetsingh820@gmail.com'
+</html>''', mimeType: 'text/html', replyTo: 'dev.surjeetsingh820@gmail.com', subject: 'Pipleline Status : ${BUILD_STATUS}', to: 'dev.surjeetsingh820@gmail.com'
         }
     }
 }
