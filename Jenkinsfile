@@ -21,13 +21,13 @@ pipeline{
             }
         }
 
-        /*stage("Deploy on the container"){
-            steps{
-                script{
-                    deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat-pwd', path: '', url: 'http://localhost:9090/')], contextPath: 'jenkinsCiCd', war: '***/*//*.war'
-                }
-            }
-        }*/
+//        stage("Deploy on the container"){
+//            steps{
+//                script{
+//                    deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat-pwd', path: '', url: 'http://localhost:9090/')], contextPath: 'jenkinsCiCd', war: '***/*//*.war'
+//                }
+//            }
+//        }
 
         stage('Build Docker Image') {
               steps {
