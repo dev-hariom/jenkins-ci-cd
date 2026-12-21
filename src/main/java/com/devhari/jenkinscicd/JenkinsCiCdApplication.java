@@ -13,7 +13,7 @@ public class JenkinsCiCdApplication {
     @GetMapping("/greetings/{name}")
     public String greetings(@PathVariable String name) {
         name = name.split(" ")[0];
-        return "Hello " + name + "Congratulations!";
+        return "Hello " + name + " Congratulations!";
     }
 
     public static void main(String[] args) {
