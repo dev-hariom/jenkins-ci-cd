@@ -34,7 +34,7 @@ pipeline{
                     script {
                         bat '''
                               docker context ls
-                              set DOCKER_HOST=npipe:////./pipe/docker_engine
+                              set DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine
                               docker build -t devhari/spring-jenkins-docker:1.0 .
                              '''
                     }
