@@ -5,15 +5,15 @@ pipeline{
         maven 'maven'
     }
 
-    stages{
-
-        environment {
+    environment {
             APP_NAME = 'spring-docker-cicd'
             RELEASE_NUMBER = '1.0.0'
             DOCKER_USER = 'devhari'
             IMAGE_NAME = '${DOCKER_USER}'+'/'+'${APP_NAME}'
             IMAGE_TAG = '${RELEASE_NUMBER} - ${BUILD_NUMBER}'
-        }
+    }
+
+    stages{
 
         stage('SCM Checkout'){
             steps{
