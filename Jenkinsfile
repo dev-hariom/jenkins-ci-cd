@@ -9,8 +9,8 @@ pipeline{
             APP_NAME = 'spring-docker-cicd'
             RELEASE_NUMBER = '1.0.0'
             DOCKER_USER = 'devhari'
-            IMAGE_NAME = '${DOCKER_USER}'+'/'+'${APP_NAME}'
-            IMAGE_TAG = '${RELEASE_NUMBER} - ${BUILD_NUMBER}'
+            IMAGE_NAME = "${DOCKER_USER}"+"/"+"${APP_NAME}"
+            IMAGE_TAG = "${RELEASE_NUMBER}-${BUILD_NUMBER}"
     }
 
     stages{
@@ -40,11 +40,7 @@ pipeline{
         stage('Build Docker Image') {
               steps {
                     script {
-                        bat '''
-                              docker context ls
-                              set DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine
-                              docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .
-                             '''
+                        bat 'docker build -t %IMAGE_NAME%:%IMAGE_TAG% .'
                     }
               }
         }
@@ -63,7 +59,7 @@ pipeline{
 
         stage('Deploy Image To Hub') {
                steps {
-                     bat 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
+                     bat 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
                 }
         }
     }
