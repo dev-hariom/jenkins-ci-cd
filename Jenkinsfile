@@ -41,13 +41,21 @@ pipeline{
               }
         }
 
+        stage('Docker Login') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'docker-hub-creds', // Your Jenkins Credential ID
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    bat 'echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin'
+                }
+            }
+        }
+
         stage('Deploy Image To Hub') {
                steps {
-                     withCredentials([string(credentialsId: 'docker-hub', variable: 'docker-hub')]) {
-                       bat 'docker login -u devhari -p ${docker-hub}'
-                       //bat 'docker tag spring-jenkins-docker:1.0 devhari/spring-jenkins-docker:1.0'
-                       bat 'docker push devhari/spring-jenkins-docker:2.0'
-                     }
+                     bat 'docker push devhari/spring-jenkins-docker:2.0'
                 }
         }
     }
