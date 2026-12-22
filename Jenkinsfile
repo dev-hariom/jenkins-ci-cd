@@ -35,10 +35,20 @@ pipeline{
                         bat '''
                               docker context ls
                               set DOCKER_HOST=npipe:////./pipe/dockerDesktopLinuxEngine
-                              docker build -t devhari/spring-jenkins-docker:1.0 .
+                              docker build -t devhari/spring-jenkins-docker:2.0 .
                              '''
                     }
               }
+        }
+
+        stage('Deploy Image To Hub') {
+               steps {
+                     withCredentials([string(credentialsId: 'docker-hub', variable: 'docker-hub')]) {
+                       bat 'docker login -u devhari -p ${docker-hub}'
+                       //bat 'docker tag spring-jenkins-docker:1.0 devhari/spring-jenkins-docker:1.0'
+                       bat 'docker push devhari/spring-jenkins-docker:2.0'
+                     }
+                }
         }
     }
 
