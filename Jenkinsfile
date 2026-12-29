@@ -6,11 +6,11 @@ pipeline{
     }
 
     environment {
-            APP_NAME = 'spring-docker-cicd'
+            APP_NAME = 'spring-kubenetes-cicd'
             RELEASE_NUMBER = '1.0.0'
             DOCKER_USER = 'devhari'
             IMAGE_NAME = "${DOCKER_USER}"+"/"+"${APP_NAME}"
-            IMAGE_TAG = "${RELEASE_NUMBER}-${BUILD_NUMBER}"
+            IMAGE_TAG = "${RELEASE_NUMBER}-1" //harcoding to be remove for build number ${BUILD_NUMBER}
     }
 
     stages{
@@ -57,9 +57,21 @@ pipeline{
             }
         }
 
-        stage('Deploy Image To Hub') {
+        stage('Push Image To Docker Hub') {
                steps {
                      bat 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
+                }
+        }
+
+        stage('Deploy Image To Kubernetes') {
+               steps {
+                     bat 'kubectl apply -f '
+               }
+        }
+
+        stage('Verify Deployment') {
+                steps {
+                      bat 'kubectl get pods'
                 }
         }
     }
