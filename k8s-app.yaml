@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: jenkins-app-container
-          image: 'devhari/spring-kubenetes-cicd:1.0.0-1'
+          image: ''
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8282
