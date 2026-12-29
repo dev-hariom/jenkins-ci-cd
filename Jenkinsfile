@@ -65,7 +65,9 @@ pipeline{
 
         stage('Deploy Image To Kubernetes') {
                steps {
+                   withCredentials([file(credentialsId: 'minikube-kubeconfig', variable: 'KUBECONFIG')]) {
                      bat 'kubectl apply -f k8s-app.yaml'
+                  }
                }
         }
 
