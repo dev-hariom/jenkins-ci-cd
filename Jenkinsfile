@@ -67,13 +67,15 @@ pipeline{
                steps {
                    withCredentials([file(credentialsId: 'minikube-kubeconfig', variable: 'KUBECONFIG')]) {
                      bat 'kubectl apply -f k8s-app.yaml'
-                  }
+                   }
                }
         }
 
         stage('Verify Deployment') {
                 steps {
+                    withCredentials([file(credentialsId: 'minikube-kubeconfig', variable: 'KUBECONFIG')]) {
                       bat 'kubectl get pods'
+                    }
                 }
         }
     }
