@@ -25,7 +25,7 @@ spec:
           image: 'devhari/spring-kubenetes-cicd:1.0.0-1'
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 9191
+            - containerPort: 8282
 
 ---
 
@@ -40,5 +40,5 @@ spec:
   ports:
     - protocol: TCP
       port: 9090
-      targetPort: 9191
+      targetPort: 8282
   type: NodePort
