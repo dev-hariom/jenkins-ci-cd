@@ -65,7 +65,7 @@ pipeline{
 
         stage('Deploy Image To Kubernetes') {
                steps {
-                     bat 'kubectl apply -f '
+                     bat 'kubectl apply -f k8s-app.yaml'
                }
         }
 
